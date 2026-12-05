@@ -91,39 +91,191 @@ businesses have recorded responses to customer reviews.
 The businesses that have have responded to at least one review, have a higher mean in comparison to no recorded response in all of the top 15 most common business categories. The difference in mean varies, with the largest difference being 0.365 stars for the category of Coffee shop anad the smallest difference being 0.012 stars for the category of Auto repair shop. This suggests that review response status may be a more useful predictor of average business ratings for certain business categories than others.
 
 ## Assessment of Missingness
-#### Price Missingness and Business Category
-Overview
-
-Approximately 81.22% of the values in price are missing. Price may be NMAR because expensive businesses may choose not to disclose their prices. Collecting actual pricing information from business websites or menus could help determine whether businesses with missing prices tend to be more expensive. Price could also be missing by design for businesses that provide free services.
-
-Price Missingness vs. Business Category
-
-Null Hypothesis: Price missingness is independent of business category.
-
-Alternative Hypothesis: Price missingness depends on business category.
-
-Test Statistic: Total Variation Distance (TVD)
-
-Significance Level: 0.05
-
-<iframe src="missingness_category.html" width="100%" height="500" frameborder="0"></iframe>
-
-
-
-<iframe src="missingness_category.html"
-    width="100%"
-    height="500"
-    frameborder="0">
-</iframe>
-
-#### Price Missingness and Average Rating
-
-<iframe src="missingness_rating.html"
-    width="100%"
-    height="500"
-    frameborder="0">
-</iframe>
 
 ### NMAR Analysis
 
+Approximately 81.22% of the values in `price` are missing.
+Price may be NMAR because expensive businesses may choose
+not to disclose their prices. Collecting actual pricing
+information from business websites or menus could help
+determine whether businesses with missing prices tend to
+be more expensive. Price could also be missing by design
+for businesses that provide free services.
+
 ### Missingness Dependency
+
+#### Price Missingness and Business Category
+
+**Null Hypothesis:** Price missingness is independent of
+business category.
+
+**Alternative Hypothesis:** Price missingness depends on
+business category.
+
+**Test Statistic:** Total Variation Distance (TVD)
+
+**Significance Level:** 0.05
+
+<iframe src="missingness_category.html" width="100%" height="500" frameborder="0"></iframe>
+
+After conducting 1,000 permutations, the observed TVD
+was approximately 0.7104, with an empirical p-value of 0.
+Since the p-value is below the significance level of 0.05,
+we reject the null hypothesis. There is evidence that
+price missingness depends on business category.
+
+#### Price Missingness and Average Rating
+
+**Null Hypothesis:** Price missingness is independent of
+average rating.
+
+**Alternative Hypothesis:** Price missingness depends on
+average rating.
+
+**Test Statistic:** Absolute difference in means
+
+**Significance Level:** 0.05
+
+<iframe src="missingness_rating.html" width="100%" height="500" frameborder="0"></iframe>
+
+After conducting 1,000 permutations, the observed absolute
+difference in means was approximately 0.1723, with an
+empirical p-value of 0. Since the p-value is below the
+significance level of 0.05, we reject the null hypothesis.
+There is evidence that price missingness depends on
+average rating.
+
+### Conclusion
+
+Both permutation tests provide evidence against price
+being MCAR. Since price missingness is associated with
+both average rating and business category, MAR is plausible,
+although NMAR cannot be ruled out. Neither test produced
+a simulated statistic at least as extreme as its observed
+statistic. Replacing all missing values may overlook
+important differences between businesses.
+
+## Hypothesis Testing
+
+### Overview
+
+There are two questions that I decided to explore. The first being "Do businesses with more reviews tend to have higher ratings?" and the second being "Do businesses that respond to customers tend to have higher ratings?" The purpose of these questions is to do some further exploration on what features have a relationship with ratings and customer satisfaction. If there is a relationship between business responses to customer reviews and ratings, it may suggest that active engagement and customer perception are related. If there is a relationship between the amount of reviews and average rating, it may suggest consistent customer satisfaction, active reputation management, and reduced influence from extreme individual ratings.
+
+### Review Count vs. Average Rating
+
+**Question:** Do businesses with more reviews tend to have higher ratings?
+
+**Null Hypothesis:** Businesses with above median review counts have the same mean average rating as businesses with review counts at or below the median.
+
+**Alternate Hypothesis:** Businesses with above median review counts have a higher mean average rating than businesses with review counts at or below the median.
+
+**Test Statistic:** Difference in means (above median minus at or below median)
+
+**Significance Level:** 0.05
+
+I chose the difference in means because average rating is a quantitative variable, and I wanted to determine whether businesses with higher review counts tend to have higher average ratings. I chose a significance level of 0.05 to limit the probability of rejecting the null hypothesis when it is true.
+
+I conducted a permutation test with 1,000 iterations, randomly shuffling the average ratings and calculating the difference in mean average ratings between the two groups.
+
+<iframe src="hypothesis_review_count.html" width="100%" height="500" frameborder="0"></iframe>
+
+The empirical p-value I got was 0.0, meaning that none of the 1,000 simulated test statistics were at least as large as the observed statistic. Since the p-value is below the significance level of 0.05, we reject the null hypothesis. There is statistically significant evidence that businesses with above median review counts have a higher mean average rating than businesses with review counts at or below the median.
+
+This suggests that business popularity and customer satisfaction may be related. This suggests that the number of reviews may be a useful predictor of the average rating of a business. Even though these relationships are statistically significant, it is not necessarily true that these features will be strong predictors of average ratings.
+
+### Review Response Status vs. Average Rating
+
+**Question:** Do businesses that respond to customers tend to have higher ratings?
+
+**Null Hypothesis:** Businesses with recorded responses to customer reviews have no difference in mean average rating in comparison to businesses with no recorded responses to customer reviews, among businesses with recorded reviews.
+
+**Alternate Hypothesis:** Businesses with recorded responses to customer reviews have a higher mean average rating than businesses with no recorded responses, among businesses with recorded reviews.
+
+**Test Statistic:** Difference in means (recorded responses minus no recorded responses)
+
+**Significance Level:** 0.05
+
+I chose the difference in means because average rating is a quantitative variable, and I wanted to compare the average ratings of businesses with and without recorded responses. I chose a significance level of 0.05 to limit the probability of rejecting the null hypothesis when it is true.
+
+I conducted a permutation test with 1,000 iterations, randomly shuffling the response status labels and calculating the difference in mean average ratings between the two groups.
+
+<iframe src="hypothesis_response.html" width="100%" height="500" frameborder="0"></iframe>
+
+The empirical p-value I got was 0.0, meaning that none of the 1,000 simulated test statistics were at least as large as the observed statistic. Since the p-value is below the significance level of 0.05, we reject the null hypothesis. There is statistically significant evidence that businesses with recorded responses to customer reviews have a higher mean average rating in comparison to businesses with no recorded responses.
+
+This suggests that business engagement and customer satisfaction may be related. This suggests that customer engagement may be a useful predictor of the average rating of a business. Even though these relationships are statistically significant, it is not necessarily true that these features will be strong predictors of average ratings. These results also do not establish causation.
+
+## Framing a Prediction Problem
+
+The problem I plan on exploring is predicting a business's average rating based on its characteristics and customer engagement. Predicting a business's average rating allows business owners to compare their actual ratings with expected ratings for similar businesses and identify potential areas for improvement.
+
+My response variable will be `avg_rating` because it serves as an indicator of customer satisfaction. This is a regression problem, and so I plan to use R-squared and RMSE as my evaluation metrics.
+
+I chose RMSE as my primary evaluation metric because, this data is heavily skewed, and I want to penalize large prediction errors.. Since most businesses receive high ratings, the model may struggle to predict lower ratings accurately. In comparison to another metric such as MAE, RMSE penalizes larger prediction errors more heavily. I will R-squared as a secondary metric to measure the proportion of variation explained by the model.
+
+At the time of prediction, information about existing businesses, such as their category, geographic location, number of reviews, business hours, and customer engagement, would be available. Individual review ratings will not be used as predictors to avoid target leakage.
+
+## Baseline Model
+
+The baseline model I chose is linear regression, since it provides a simple starting point for predicting a continuous response variable. The 3 quantitative features I will were `num_of_reviews` (discrete), `latitude` (continuous), and `longitude` (continuous). No categorical encoding was required since all of the features were numerical.
+
+I will an 80/20 train-test split and implemented the model using sklearn's Pipeline. I evaluated the model on the test set, and the RMSE score I got was approximately 0.575 and the R-squared score I got was approximately 0.0024.
+
+This model seems to perform poorly and explains very little variation in average business ratings. This may be due to all these features having a weak linear relationship with average business rating. Potential improvements include utilize business category, customer engagement, engineered features, and potentially nonlinear models.
+
+## Final Model
+
+I started out with a multiple linear regression model as my baseline, but my final model is a decision tree regressor model. I chose this model because the relationship between certain features, such as `num_of_reviews`, and `avg_rating` may be nonlinear. A decision tree regressor model is also able to capture interactions between features. For example, the relationship between average rating and response rate may depend on the number of reviews a business received.
+
+### Feature Engineering
+
+In terms of feature engineering, I log scaled `num_of_reviews` to become `log_num_reviews`, because it was heavily skewed to the right.
+
+I took the `category` feature and made `num_categories`, because the number of categories may reflect a diversity of services offered by a business that may impact its average rating.
+
+I created `response_rate` which is the number of responses divided by the recorded number of reviews. For businesses without recorded reviews in the dataset, I assigned a response rate of -1 to distinguish missing response rates from actual response rates of 0. Businesses who respond more to customer reviews may show a greater level of customer engagement, which may have an impact on average ratings.
+
+`has_recorded_reviews` distinguishes businesses with recorded reviews in the dataset from businesses without recorded reviews. I kept `latitude` and `longitude` the same from my baseline model. All feature engineering and model training were performed within a single sklearn Pipeline.
+
+### Hyperparameter Tuning
+
+I used `GridSearchCV` to optimize the hyperparameters with 5 fold cross validation. This process was repeated for every combination of hyperparameters, with each fold serving as the validation set once. For each iteration, 4 folds were used for training and the remaining one was used for validation. The combination with the lowest average validation RMSE was chosen. The best model was automatically refitted on the entire training dataset, and I calculated its R-squared value and RMSE, evaluating it on the test dataset. I used the same train-test split as the baseline model
+
+The two hyperparameters I decided to tune were `regressor__max_depth` and `regressor__min_samples_split`. `regressor__max_depth` controls how far the tree can grow and `regressor__min_samples_split` sets the smallest number of data points a node must hold before the model is allowed to divide it further.
+
+The values I tested for `regressor__max_depth` were 2, 3, 4, 5, 10, 15, but the best value among those tested was 3. The values I tested for `regressor__min_samples_split` were 2, 3, 5, 10, 20, 50, 100, but the best value among those tested was 2. I chose these hyperparameters because they control the complexity of the decision tree to help reduce the risk of overfitting.
+
+### Model Performance
+
+| Model | RMSE | R-squared |
+| --- | ---: | ---: |
+| Baseline (Linear Regression) | 0.575 | 0.0024 |
+| Final (Decision Tree Regressor) | 0.567 | 0.026 |
+
+The final RMSE value I got was approximately 0.567 and the r-squared value I got was approximately 0.026. This was slightly better than my baseline model of an RMSE score of approximately 0.574 and an r-squared value of approximately 0.0024.
+
+Although both evaluation metrics improved, the improvement was modest. The final model explains only approximately 2.6% of the variation in average business ratings, which may suggest that other factors that were not captured by the selected features may be important for predicting average rating.
+
+## Fairness Analysis
+
+**Groups:** Businesses with review counts above the training set's median and businesses with review counts at or below the training set's median. These groups were chosen to see if the model performed differently on businesses with fewer reviews.
+
+**Evaluation metric:** RMSE (since it was the primary evaluation metric used)
+
+**Null hypothesis:** The final model does achieve RMSE parity between businesses with high and low review counts
+
+**Alternative hypothesis:** The final model does not achieve RMSE parity between businesses with high and low review counts
+
+**Test statistic:** Absolute difference in RMSE between businesses with high and low review counts
+
+**Significance Level:** 0.05
+
+I conducted a permutation test by randomly shuffling the group labels of businesses in the test set while keeping their actual and predicted ratings unchanged. For each permutation, I calculated the absolute difference in RMSE between the two groups.
+
+<iframe src="fairness_analysis.html" width="100%" height="500" frameborder="0"></iframe>
+
+The observed RMSE for the high reviews group was approximately 0.42 and for the low reviews group was approximately 0.67. The observed statistic was approximately 0.25. After conducting a permutation test with 1000 permutations, the p-value obtained was approximately 0.0, which is less than the significance level of 0.05, so we reject the null hypothesis. There is statistically significant evidence that the final model does not achieve RMSE parity between businesses with high and low review counts.
+
+None of the 1000 simulated test statistics were at least as large as the observed test statistic.
+
+The model performs better on businesses with high review counts than on businesses with low review counts. One explanation is that businesses with lower review counts may be more variable in terms of their average rating, so they are more difficult to predict compared to businesses with higher review counts. However, our test does not establish the cause of this performance disparity.
