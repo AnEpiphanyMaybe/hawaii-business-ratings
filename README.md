@@ -32,4 +32,14 @@ The business metadata DataFrame contained a lot of nested lists and NaN values. 
 | ['Recreation ce[Uploading template.ipynb…]()
 nter'] |          4.1 |               18 |             nan |           7 |        3 | False       |
 
+### Univariate Analysis
 
+<iframe src="average_ratings.html"
+    width="100%"
+    height="500"
+    frameborder="0">
+</iframe>
+
+The distribution of average star rating is skewed left. The median for the average star rating of businesses is 4.5, while the mean is approximately 4.34. Approximately 82.76% of businesses have an average rating of at least 4 stars, while 11.78% have a perfect 5-star rating. Most businesses receive high ratings, which may make it difficult for a model to predict low ratings, since there are only a few examples of businesses with low ratings.
+
+### Bivariate Analysis
