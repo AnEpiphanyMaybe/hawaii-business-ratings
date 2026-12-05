@@ -43,3 +43,51 @@ nter'] |          4.1 |               18 |             nan |           7 |      
 The distribution of average star rating is skewed left. The median for the average star rating of businesses is 4.5, while the mean is approximately 4.34. Approximately 82.76% of businesses have an average rating of at least 4 stars, while 11.78% have a perfect 5-star rating. Most businesses receive high ratings, which may make it difficult for a model to predict low ratings, since there are only a few examples of businesses with low ratings.
 
 ### Bivariate Analysis
+
+#### Average Rating by Business Category
+
+<iframe src="category_ratings.html"
+    width="100%"
+    height="500"
+    frameborder="0">
+</iframe>
+
+Among the most 15 common business categories, tourist attractions have the highest median rating (4.6 stars), while fast food restaourants have the lowest median rating (3.9 stars). This difference of 0.7 stars suggests that business category may be useful for predicting average business ratings, although there is a considerable overlap in distributions of ratings for these categories, which suggests that other features may be needed.
+
+#### Customer Engagement and Average Rating
+
+<iframe src="response_ratings.html"
+    width="100%"
+    height="500"
+    frameborder="0">
+</iframe>
+
+Businesses that have responded to at least one review have a slightly higher mean rating of approximately 4.38 stars in comparison to not responded with a mean rating of approximately 4.31 stars. However, both groups have the same median rating of 4.4 stars. The correlation of business ratings and review response rate is approximately 0.11, which indicates a positive weak linear relationship. This suggests that business review response status alone may not be a strong predictor of average business ratings.
+
+### Interesting Aggregates
+
+The following table compares average business ratings
+across common business categories based on whether
+businesses have recorded responses to customer reviews.
+
+| category             |   No Recorded Response |   Responded |   Difference |
+|:---------------------|-----------------------:|------------:|-------------:|
+| Auto repair shop     |                  4.37  |       4.382 |        0.012 |
+| Bar                  |                  4.242 |       4.268 |        0.025 |
+| Breakfast restaurant |                  4.066 |       4.105 |        0.039 |
+| Cafe                 |                  4.347 |       4.511 |        0.165 |
+| Clothing store       |                  4.245 |       4.432 |        0.187 |
+| Coffee shop          |                  4.178 |       4.542 |        0.365 |
+| Condominium complex  |                  4.282 |       4.417 |        0.136 |
+| Fast food restaurant |                  3.873 |       4.002 |        0.129 |
+| Gift shop            |                  4.296 |       4.554 |        0.258 |
+| Hawaiian restaurant  |                  4.278 |       4.333 |        0.054 |
+| Hotel                |                  4.195 |       4.277 |        0.082 |
+| Park                 |                  4.4   |       4.5   |        0.1   |
+| Restaurant           |                  4.217 |       4.321 |        0.103 |
+| Takeout Restaurant   |                  4.048 |       4.111 |        0.063 |
+| Tourist attraction   |                  4.504 |       4.602 |        0.098 |
+
+The businesses that have have responded to at least one review, have a higher mean in comparison to no recorded response in all of the top 15 most common business categories. The difference in mean varies, with the largest difference being 0.365 stars for the category of Coffee shop anad the smallest difference being 0.012 stars for the category of Auto repair shop. This suggests that review response status may be a more useful predictor of average business ratings for certain business categories than others.
+
+
