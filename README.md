@@ -90,4 +90,40 @@ businesses have recorded responses to customer reviews.
 
 The businesses that have have responded to at least one review, have a higher mean in comparison to no recorded response in all of the top 15 most common business categories. The difference in mean varies, with the largest difference being 0.365 stars for the category of Coffee shop anad the smallest difference being 0.012 stars for the category of Auto repair shop. This suggests that review response status may be a more useful predictor of average business ratings for certain business categories than others.
 
+## Assessment of Missingness
+#### Price Missingness and Business Category
+Overview
 
+Approximately 81.22% of the values in price are missing. Price may be NMAR because expensive businesses may choose not to disclose their prices. Collecting actual pricing information from business websites or menus could help determine whether businesses with missing prices tend to be more expensive. Price could also be missing by design for businesses that provide free services.
+
+Price Missingness vs. Business Category
+
+Null Hypothesis: Price missingness is independent of business category.
+
+Alternative Hypothesis: Price missingness depends on business category.
+
+Test Statistic: Total Variation Distance (TVD)
+
+Significance Level: 0.05
+
+<iframe src="missingness_category.html" width="100%" height="500" frameborder="0"></iframe>
+
+
+
+<iframe src="missingness_category.html"
+    width="100%"
+    height="500"
+    frameborder="0">
+</iframe>
+
+#### Price Missingness and Average Rating
+
+<iframe src="missingness_rating.html"
+    width="100%"
+    height="500"
+    frameborder="0">
+</iframe>
+
+### NMAR Analysis
+
+### Missingness Dependency
