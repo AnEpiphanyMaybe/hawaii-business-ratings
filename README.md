@@ -145,6 +145,20 @@ significance level of 0.05, we reject the null hypothesis.
 There is evidence that price missingness depends on
 average rating.
 
+#### Hours Missingness and Average Rating
+
+**Null Hypothesis:** Hours missingness is independent of average rating.
+
+**Alternative Hypothesis:** Hours missingness depends on average rating.
+
+**Test Statistic:** Absolute difference in means
+
+**Significance Level:** 0.05
+
+<iframe src="missingness_hours.html" width="100%" height="500" frameborder="0"></iframe>
+
+After conducting 1,000 permutations, the observed absolute difference in means was approximately 0.0129, with an empirical p-value of 0.153. Since the p-value is above the significance level of 0.05, we fail to reject the null hypothesis. There is insufficient evidence that hours missingness depends on average rating.
+
 ### Conclusion
 
 Both permutation tests provide evidence against price
@@ -153,7 +167,9 @@ both average rating and business category, MAR is plausible,
 although NMAR cannot be ruled out. Neither test produced
 a simulated statistic at least as extreme as its observed
 statistic. Replacing all missing values may overlook
-important differences between businesses.
+important differences between businesses.I also explored missingness in other columns. 
+While the permutation tests for price missingness showed evidence of dependency across the features tested, 
+there was insufficient evidence that hours missingness depends on average rating.
 
 ## Hypothesis Testing
 
