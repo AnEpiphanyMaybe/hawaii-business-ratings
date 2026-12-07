@@ -1,38 +1,55 @@
 # Predicting Business Ratings in Hawaii
 Predicting business ratings in Hawaii using geographic information, business characteristics, statistical analysis, and machine learning.
 
+By: Anvitha
+
 ## Introduction
 This project is meant to explore the relationship between customer satisfaction of a business using google maps data. The goal is to identify features associated with successful businesses and use predictive modeling. The main question this project is centered around is **Can we predict a business's average rating based on its characteristics and customer engagement?**. Predicting a business' average rating based on it's characteristics allows for business owners to compare their expected ratings of their business with actual ratings of similar businesses and identify potential areas for improvement. Average business ratings serve as an indicator of customer satisfaction with a business. 
+
 The datasets for this project come from the papers *UCTopic: Unsupervised Contrastive Learning for Phrase Representations and Topic Mining* and *Personalized Showcases: Generating Multi-Modal Explanations for Recommendations* These datasets contain information on google reviews of different businesses in Hawaii as well as business metadata. The first dataset contains business metadata, including name, address, google maps id, location, hours, average rating and reviews, etc. The second dataset contains the review information, including user id, name, rating, time, text, google maps id, etc. The business metadata dataset originally contains 21,507 rows, while the customer review dataset originally contains 1,504,347 rows. 
 
 The relevant columns of this data are:
 
 `gmap_id` - Unique identifier for each business
+
 `avg_rating` - Average rating of a business
+
 `num_of_reviews` - Number of reviews received by a business
+
 `category` - Categories associated with a business
+
 `latitude` - Latitude of the business
+
 `longitude` - Longitude of the business
+
 `price` - Price level of the business
+
 `hours` - Business operating hours
+
 `state` - Business operating status
+
 `rating` - Rating given in an individual customer review
+
 `resp` - Business response to a customer review
+
+For my final model I also added features for `num_categories` which is the number of categories a business has and `has_recorded_reviews` which is a boolean column for whether the business has recorded reviews or not.
 
 ## EDA and Data Cleaning
 ### Data Cleaning
 The business metadata DataFrame contained a lot of nested lists and NaN values. Features such as `MISC` and `category` contained dictionaries and lists of values. To handle `MISC`, I expanded the dictionary into separate columns, such as `Accessibility`. `hours` contained operating schedules, while `state` contained business operating status. To handle this data, I created columns for the total weekly hours and number of weekend days businesses are open. There were some Google Maps IDs that were repeated, but contained missing values, and to handle this, I grouped businesses by gmap_id and retained the first nonmissing value for each column. I created extra columns for the number of `relative_results`, the length of descriptions for businesses given, among other columns that check if values were missing or not for that particular business. I converted price into a numerical feature based on the number of dollar signs. The reviews dataframe contained missing values from `pics`, `text`, and `resp` columns. I created columns for whether the review text was present, the length of the review text and whether the review had a response from the business or not. I also converted the time into a datetime object. Missing categories were replaced with "Unknown". Missing prices were recorded using an indicator for whether they were missing or not. I removed 17,638 potential duplicate reviews based on reviewer ID, business ID, and timestamp. After cleaning both dataframes and adding new columns, I right merged them on `gmap_id` to make a dataset containing all of the information on the business and the reviews for it. After cleaning, the business metadata contained 21,421 rows, and the review dataset contained 1,486,709 rows. The merged dataset contained 1,486,709 rows.
 
-| category              |   avg_rating |   num_of_reviews |   price_numeric |   days_open |   rating | responded   |
-|:----------------------|-------------:|-----------------:|----------------:|------------:|---------:|:------------|
-| ['Recreation center'] |          4.1 |               18 |             nan |           7 |        5 | False       |
-| ['Recreation center'] |          4.1 |               18 |             nan |           7 |        5 | False       |
-| ['Recreation center'] |          4.1 |               18 |             nan |           7 |        5 | False       |
-| ['Recreation center'] |          4.1 |               18 |             nan |           7 |        5 | False       |
-| ['Recreation ce[Uploading template.ipynb…]()
-nter'] |          4.1 |               18 |             nan |           7 |        3 | False       |
+This is the dataframe:
+
+| category | avg_rating | num_of_reviews | price_numeric | days_open | rating | responded |
+|:---|---:|---:|---:|---:|---:|:---|
+| ['Recreation center'] | 4.1 | 18 | nan | 7 | 5 | False |
+| ['Recreation center'] | 4.1 | 18 | nan | 7 | 5 | False |
+| ['Recreation center'] | 4.1 | 18 | nan | 7 | 5 | False |
+| ['Recreation center'] | 4.1 | 18 | nan | 7 | 5 | False |
+| ['Recreation center'] | 4.1 | 18 | nan | 7 | 3 | False |
 
 ### Univariate Analysis
+Now for some univariate analysis
 
 <iframe src="average_ratings.html"
     width="100%"
@@ -43,6 +60,7 @@ nter'] |          4.1 |               18 |             nan |           7 |      
 The distribution of average star rating is skewed left. The median for the average star rating of businesses is 4.5, while the mean is approximately 4.34. Approximately 82.76% of businesses have an average rating of at least 4 stars, while 11.78% have a perfect 5-star rating. Most businesses receive high ratings, which may make it difficult for a model to predict low ratings, since there are only a few examples of businesses with low ratings.
 
 ### Bivariate Analysis
+Now for some bivariate analysis
 
 #### Average Rating by Business Category
 
@@ -65,6 +83,7 @@ Among the most 15 common business categories, tourist attractions have the highe
 Businesses that have responded to at least one review have a slightly higher mean rating of approximately 4.38 stars in comparison to not responded with a mean rating of approximately 4.31 stars. However, both groups have the same median rating of 4.4 stars. The correlation of business ratings and review response rate is approximately 0.11, which indicates a positive weak linear relationship. This suggests that business review response status alone may not be a strong predictor of average business ratings.
 
 ### Interesting Aggregates
+Now for some interesting aggregates.
 
 The following table compares average business ratings
 across common business categories based on whether
@@ -94,7 +113,7 @@ The businesses that have have responded to at least one review, have a higher me
 
 ### NMAR Analysis
 
-The `price` feature has approximately 81.22 percent of its values missing, which is an issue, since price is an importance factor in whether a business succeeds or fails. `price` values could be missing for a number of reasons. If the business is a public park, then there wouldn't be a price, since public parks are free (missing by design). If the business is expensive, then they may not want to disclose their pricing because their prices are high. (Not missing at random). It is possible that the price being missing could depend on the category of the business (Missing at random). It could also be possible that the pricing was just not added for whatever reason (missing completely at random). There is approximately 24.77% of `hours`'s values missing, which is an issue because operation hours of a buisness being missing acould be an important factor in customer engagement towards a business. It is possible that some businesses don't have proper operating hours, or it could be missing for some other reason–we don't know for sure. The goal here is to do some testing to see how to deal with `price` and `hours` when modeling later on. 
+The `price` feature has approximately 81.22 percent of its values missing, which is an issue, since price is an importance factor in whether a business succeeds or fails. `price` values could be missing for a number of reasons. If the business is a public park, then there wouldn't be a price, since public parks are free (missing by design). If the business is expensive, then they may not want to disclose their pricing because their prices are high. (Not missing at random). It is possible that the price being missing could depend on the category of the business (Missing at random). It could also be possible that the pricing was just not added for whatever reason (missing completely at random). There is approximately 24.77% of `hours`'s values missing, which is an issue because operation hours of a business being missing could be an important factor in customer engagement towards a business. It is possible that some businesses don't have proper operating hours, or it could be missing for some other reason–we don't know for sure. The goal here is to do some testing to see how to deal with `price` and `hours` when modeling later on. I believe that `price` is not missing at random (NMAR) because expensive businesses may choose not to disclose their price because of how high it is. In this situation, the missingness would depend on `price` itself. Since `price` is associated with both Average Rating and Business Category, it is possible that `price` could be missing at random (MAR), but we cannot rule out `price` being not missing at random (NMAR). Having additional information on the typical cost of the products or services a business provides may show that this is missing at random, so it would be a good dea to investigate that. I don't believe that `hours` is not missing at random (NMAR), since having the hours of a business known might be a good way of letting potential customers know when to visit your business. Since hours missingness depends on another variable in the dataset, it's possible that `hours` is missing at random (MAR), though we cannot rule out not missing at random (NMAR). 
 
 ### Missingness Dependency
 
@@ -161,7 +180,7 @@ After conducting 1,000 permutations, the observed mean difference was approximat
 
 ### Conclusion
 
-The permutation tests provide evidence against `price` being missing completely at random. Since `price` is associated with both Average Rating and Business Category, it is possible that `price` could be missing at random (MAR), but we cannot rule out `price` being not missing at random (NMAR). Replacing all missing values may overlook important differences between businesses. The permutation tests provided evidence against `hours` being missing completely at random in regards to number of reviews but not average rating. Since hours missingness depends on another variable in the dataset, it's possible that `hours` is missing at random (MAR), though we cannot rule out not missing at random (NMAR). This may suggest that it is possible that number of reviews for a business may be useful in understanding why the operating hours of a business are missing. We cannot replace all the missing values, because we may overlook important differences between businesses.
+As said before, I believe that `price` is probably NMAR and `hours` is probably not `NMAR`. The permutation tests provide evidence against `price` being missing completely at random. Since `price` is associated with both Average Rating and Business Category, it is possible that `price` could be missing at random (MAR), but we cannot rule out `price` being not missing at random (NMAR). Replacing all missing values may overlook important differences between businesses. The permutation tests provided evidence against `hours` being missing completely at random in regards to number of reviews but not average rating. Since hours missingness depends on another variable in the dataset, it's possible that `hours` is missing at random (MAR), though we cannot rule out not missing at random (NMAR). This may suggest that it is possible that number of reviews for a business may be useful in understanding why the operating hours of a business are missing. We cannot replace all the missing values, because we may overlook important differences between businesses. 
 
 ## Hypothesis Testing
 
@@ -211,7 +230,7 @@ The p-value I got was approximately 0.0, so we reject the null hypothesis. There
 
 ## Framing a Prediction Problem
 
-The problem I plan on exploring is predicting a business's average rating based on its characteristics and customer engagement. Predicting a business's average rating allows business owners to compare their actual ratings with expected ratings for similar businesses and identify potential areas for improvement. 
+The problem I plan on exploring is predicting a business's average rating based on its characteristics and customer engagement. Predicting a business's average rating allows business owners to compare their actual ratings with expected ratings for similar businesses and identify potential areas for improvement.
 
 My response variable will be `avg_rating` because it serves as an indicator of customer satisfaction. This is a regression problem, and so I plan to use R-squared and RMSE as my evaluation metrics. I chose RMSE as my primary evaluation metric because, this data is heavily skewed, and I want to penalize large prediction errors. Since most businesses receive high ratings, the model may struggle to predict lower ratings accurately. In comparison to another metric such as MAE, RMSE penalizes larger prediction errors more heavily. I will use R-squared as a secondary metric to measure the proportion of variation explained by the model. At the time of prediction, information about existing businesses, such as their category, geographic location, number of reviews, business hours, and customer engagement, would be available. Individual review ratings will not be used as predictors to avoid target leakage.
 
