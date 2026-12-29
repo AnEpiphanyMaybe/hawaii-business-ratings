@@ -4,7 +4,7 @@ Predicting business ratings in Hawaii using geographic information, business cha
 By: Anvitha
 
 ## Links
-- [Project Website] (https://anepiphanymaybe.github.io/hawaii-business-ratings/)
+- [Project Website](https://anepiphanymaybe.github.io/hawaii-business-ratings/)
 - [Jupyter Notebook](notebooks/hawaii_rev.ipynb)
 
 ## Introduction
