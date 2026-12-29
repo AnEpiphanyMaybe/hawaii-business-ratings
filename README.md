@@ -3,6 +3,10 @@ Predicting business ratings in Hawaii using geographic information, business cha
 
 By: Anvitha
 
+## Links
+- [Project Website] (https://anepiphanymaybe.github.io/hawaii-business-ratings/)
+- [Jupyter Notebook](notebooks/hawaii_rev.ipynb)
+
 ## Introduction
 This project is meant to explore the relationship between customer satisfaction of a business using google maps data. The goal is to identify features associated with successful businesses and use predictive modeling. The main question this project is centered around is **Can we predict a business's average rating based on its characteristics and customer engagement?**. Predicting a business' average rating based on it's characteristics allows for business owners to compare their expected ratings of their business with actual ratings of similar businesses and identify potential areas for improvement. Average business ratings serve as an indicator of customer satisfaction with a business. 
 
@@ -51,7 +55,7 @@ This is the dataframe:
 ### Univariate Analysis
 Now for some univariate analysis
 
-<iframe src="average_ratings.html"
+<iframe src="graphs/average_ratings.html"
     width="100%"
     height="500"
     frameborder="0">
@@ -64,7 +68,7 @@ Now for some bivariate analysis
 
 #### Average Rating by Business Category
 
-<iframe src="category_ratings.html"
+<iframe src="graphs/category_ratings.html"
     width="100%"
     height="500"
     frameborder="0">
@@ -74,7 +78,7 @@ Among the most 15 common business categories, tourist attractions have the highe
 
 #### Customer Engagement and Average Rating
 
-<iframe src="response_ratings.html"
+<iframe src="graphs/response_ratings.html"
     width="100%"
     height="500"
     frameborder="0">
@@ -129,7 +133,7 @@ business category.
 
 **Significance Level:** 0.05
 
-<iframe src="missingness_category.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/missingness_category.html" width="100%" height="500" frameborder="0"></iframe>
 
 After conducting 1,000 permutations, The observed TVD was approximately 0.7103568857641007 and the p-value I got was approximately 0. Since the p-value is below the significance level of 0.05, we reject the null hypothesis. There is some evidence of price missingness depending on business category. There is evidence that price missingness depends on business category.
 
@@ -145,7 +149,7 @@ average rating.
 
 **Significance Level:** 0.05
 
-<iframe src="missingness_rating.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/missingness_rating.html" width="100%" height="500" frameborder="0"></iframe>
 
 After conducting 1,000 permutations,The observed mean difference was approximately 0.1723072029065733 and the p-value I got was approximately 0. Since the p-value is below the significance value of 0.05, we reject the null hypothesis. There is some evidence of price missingness depending on average rating.
 
@@ -159,7 +163,7 @@ After conducting 1,000 permutations,The observed mean difference was approximate
 
 **Significance Level:** 0.05
 
-<iframe src="missingness_hours.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/missingness_hours.html" width="100%" height="500" frameborder="0"></iframe>
 
 After conducting 1,000 permutations, the observed mean difference was approximately 0.012875948942922655 and the p-value I got was approximately 0.167. Since the p-value is above the significance value of 0.05, we fail to reject the null hypothesis. There is insufficient evidence of hours missingness depending on average rating.
 
@@ -173,7 +177,7 @@ After conducting 1,000 permutations, the observed mean difference was approximat
 
 **Significance Level:** 0.05
 
-<iframe src="missingness_hours_reviews.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/missingness_hours_reviews.html" width="100%" height="500" frameborder="0"></iframe>
 
 After conducting 1,000 permutations, the observed mean difference was approximately 52.11127199530553 and the p-value I got was approximately 0. Since the p-value is below the significance value of 0.05, we reject the null hypothesis. There is evidence of hours missingness depending number of reviews.
 
@@ -204,7 +208,7 @@ I chose the difference in means as my test statistic because I wanted to determi
 
 I conducted a permutation test with 1,000 iterations, and randomly shuffled the average ratings and calculating the difference in mean average ratings between the two groups.
 
-<iframe src="hypothesis_review_count.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/hypothesis_review_count.html" width="100%" height="500" frameborder="0"></iframe>
 
 The p-value I got was approximately 0.0, so we reject the null hypothesis. There is statistically significant evidence that businesses with above median review counts have a higher mean average rating than at or below the median review counts. This suggests that business popularity and customer satisfaction may be related. This suggests that number of reviews may be a good predictor of average rating of a business. Even though these relationships are statistically significant, it is not necessarily true that these features will be strong predictors of average ratings.
 
@@ -224,7 +228,7 @@ I chose the difference in means as my test statistic because I wanted to compare
 
 I conducted a permutation test with 1,000 iterations, and randomly shuffled the response status labels and calculating the difference in mean average ratings between the two groups.
 
-<iframe src="hypothesis_response.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/hypothesis_response.html" width="100%" height="500" frameborder="0"></iframe>
 
 The p-value I got was approximately 0.0, so we reject the null hypothesis. There is statistically significant evidence that businesses with recorded responses to customer reviews have a mean average rating in comparison to businesses with no recorded responses. This suggests that business engagement and customer satisfaction may be related. This suggests that amount of engagement a business does with customers may be a good predictor of the average rating of it. Even though these relationships are statistically significant, it is not necessarily true that these features will be strong predictors of average ratings.
 
@@ -284,7 +288,7 @@ The final RMSE value I got was approximately 0.568 and the r-squared value I got
 
 I conducted a permutation test by randomly shuffling the group labels of businesses in the test set while keeping their actual and predicted ratings unchanged. For each permutation, I calculated the absolute difference in RMSE between the two groups.
 
-<iframe src="fairness_analysis.html" width="100%" height="500" frameborder="0"></iframe>
+<iframe src="graphs/fairness_analysis.html" width="100%" height="500" frameborder="0"></iframe>
 
 The observed RMSE for the high reviews group was approximately 0.42 and for the low reviews group was approximately 0.67. The observed statistic was approximately 0.25. After conducting a permutation test with 1000 permutations, the p-value obtained was approximately 0.0, which is less than the significance level of 0.05, so we reject the null hypothesis. There is statistically significant evidence that the final model does not achieve RMSE parity between businesses with high and low review counts. 
 
