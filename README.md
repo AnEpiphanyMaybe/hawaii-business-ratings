@@ -55,7 +55,7 @@ This is the dataframe:
 ### Univariate Analysis
 Now for some univariate analysis
 
-<iframe src="graphs/average_ratings.html"
+<iframe src="./graphs/average_ratings.html"
     width="100%"
     height="500"
     frameborder="0">
